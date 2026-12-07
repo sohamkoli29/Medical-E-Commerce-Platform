@@ -1,5 +1,6 @@
 import "server-only";
 import { api, ApiClientError } from "@/lib/api";
+import { CATALOG_TAG } from "@/lib/catalog-tag";
 import type { Paginated } from "@/types/api";
 import type { Category, MedicineCard, MedicineDetail, MedicineQuery } from "@/types/medicine";
 
@@ -8,7 +9,7 @@ import type { Category, MedicineCard, MedicineDetail, MedicineQuery } from "@/ty
  * and refresh in the background at most every REVALIDATE seconds.
  */
 export const REVALIDATE = 300;
-const cache = { next: { revalidate: REVALIDATE } } as const;
+const cache = { next: { revalidate: REVALIDATE, tags: [CATALOG_TAG] } };
 
 export const PAGE_SIZE = 12;
 

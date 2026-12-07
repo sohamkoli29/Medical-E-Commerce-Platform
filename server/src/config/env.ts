@@ -12,6 +12,8 @@ const envSchema = z.object({
   COOKIE_NAME: z.string().default("dawa_token"),
   GOOGLE_CLIENT_ID: z.string().optional().default(""),
   GOOGLE_CLIENT_SECRET: z.string().optional().default(""),
+  // Shared with the Next.js app so admin edits refresh cached shop pages immediately.
+  REVALIDATE_SECRET: z.string().optional().default(""),
 });
 
 const parsed = envSchema.safeParse(process.env);

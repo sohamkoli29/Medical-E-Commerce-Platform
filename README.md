@@ -2,7 +2,7 @@
 
 Dawa is an online pharmacy. It sells everyday OTC medicines with clear, factual product information, flags prescription-only items, and keeps a medicine history for each customer.
 
-> Status: **Phase 5 of 7**. Scaffold, auth, storefront, cart, checkout, orders and the account area (profile, addresses, medicine history) are done.
+> Status: **Phase 6 of 7**. Everything except the AI assistant scaffold and the final QA pass is done.
 
 ## Tech stack
 
@@ -94,6 +94,16 @@ You can change both in `server/.env` before seeding.
 4. A mock payment step approves the charge, the order moves from `PENDING` to `CONFIRMED`, and the ordered items leave the saved cart.
 
 The cart lives in the browser (Zustand + localStorage) so guests can shop. On login it is merged into the saved server cart, keeping the larger quantity for items in both. After that, changes are mirrored to the server.
+
+## Admin panel
+
+Log in as the seeded admin (`admin@dawa.dev`) and open **/admin** (also linked from the account menu). Every `/api/admin/*` route sits behind `requireAuth` and `requireRole("ADMIN")`; the client-side checks only decide what to show.
+
+- **Overview:** revenue (excluding cancelled orders), order counts by status, and medicines that are low on stock or sold out.
+- **Medicines:** search, a stock filter, edit stock inline (type a number and press Enter), and add or edit a medicine with validation (selling price can't be above MRP, a factual description is required). A medicine that appears in past orders can't be deleted, because that would break order history; set its stock to 0 instead.
+- **Orders:** filter by status and move orders through `CONFIRMED → SHIPPED → DELIVERED`. Pending and confirmed orders can be cancelled. Cancelling returns the items to stock in the same transaction, and only valid transitions are accepted.
+
+**Instant cache refresh.** Shop pages are cached for 5 minutes (ISR) and tagged `catalog`. When `REVALIDATE_SECRET` is set to the same value in `server/.env` and `client/.env`, Express calls the Next.js route `POST /api/revalidate` after admin edits and new orders, so price and stock changes appear immediately.
 
 ## Medical content policy
 

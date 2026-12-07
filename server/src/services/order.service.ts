@@ -2,6 +2,7 @@ import { prisma } from "../config/prisma.js";
 import type { Prisma } from "../generated/prisma/client.js";
 import { ApiError } from "../utils/ApiError.js";
 import { paginationMeta } from "../utils/response.js";
+import { revalidateCatalog } from "../utils/revalidate.js";
 import type { CreateOrderInput } from "../validators/order.validator.js";
 import { MAX_QTY_PER_ITEM } from "../validators/cart.validator.js";
 import { getCart } from "./cart.service.js";
@@ -107,6 +108,7 @@ export async function placeOrder(userId: string, input: CreateOrderInput) {
     { timeout: 15_000 },
   );
 
+  revalidateCatalog(); // stock changed, so "Only N left" labels on cached pages update
   return toOrder(order);
 }
 
