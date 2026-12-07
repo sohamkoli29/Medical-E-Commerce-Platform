@@ -47,7 +47,7 @@ function FrequentlyBought() {
                   <Image src={m.imageUrl} alt="" fill sizes="56px" className="object-contain p-1.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <Link href={`/medicines/${m.slug}`} className="font-bold hover:text-chemist">
+                  <Link href={`/medicines/${m.slug}`} className="-my-3 flex min-h-11 items-center font-bold hover:text-chemist">
                     {m.name}
                   </Link>
                   <p className="text-sm text-ink-soft">

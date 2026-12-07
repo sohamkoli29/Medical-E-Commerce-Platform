@@ -1,0 +1,37 @@
+# Render Blueprint for the API. In Render: New → Blueprint → pick this repo.
+# Secrets marked sync: false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: dawa-api
+    runtime: node
+    rootDir: server
+    region: singapore
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build && npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL # Neon pooled connection string
+        sync: false
+      - key: DIRECT_URL # Neon direct connection string (migrations)
+        sync: false
+      - key: CLIENT_URL # e.g. https://dawa.vercel.app
+        sync: false
+      - key: API_PUBLIC_URL # same as CLIENT_URL: the browser reaches the API through Vercel's /api rewrite
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: COOKIE_NAME
+        value: dawa_token
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: REVALIDATE_SECRET # same value as in Vercel
+        sync: false

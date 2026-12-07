@@ -8,8 +8,9 @@ export default defineConfig({
     seed: "tsx prisma/seed.ts",
   },
   datasource: {
+    // Migrations use the direct (non-pooled) connection when DIRECT_URL is set (Neon),
+    // because PgBouncer-style poolers don't support everything migrate needs.
     // Read loosely so `prisma generate` (which needs no database) works before .env exists.
-    // migrate/seed commands fail with a clear error if this is empty.
-    url: process.env.DATABASE_URL ?? "",
+    url: process.env.DIRECT_URL || process.env.DATABASE_URL || "",
   },
 });

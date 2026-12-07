@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { HealthAssistant } from "@/components/assistant/health-assistant";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -13,6 +14,7 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
         <SiteFooter />
       </div>
       <MobileNav />
+      <HealthAssistant />
     </>
   );
 }
