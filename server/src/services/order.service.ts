@@ -3,6 +3,8 @@ import type { Prisma } from "../generated/prisma/client.js";
 import { ApiError } from "../utils/ApiError.js";
 import { paginationMeta } from "../utils/response.js";
 import type { CreateOrderInput } from "../validators/order.validator.js";
+import { MAX_QTY_PER_ITEM } from "../validators/cart.validator.js";
+import { getCart } from "./cart.service.js";
 import { chargeMock } from "./payment.service.js";
 
 const orderSelect = {
@@ -125,4 +127,43 @@ export async function getOrder(user: Express.User, id: string) {
   });
   if (!row) throw ApiError.notFound("Order not found");
   return toOrder(row);
+}
+
+/**
+ * Reorder: adds a past order's items to the saved cart at today's prices.
+ * Quantities add to whatever is already in the cart (capped by stock and the per-item limit);
+ * items that are now out of stock or no longer sold are reported back instead of added.
+ */
+export async function reorder(userId: string, orderId: string) {
+  const order = await prisma.order.findFirst({
+    where: { id: orderId, userId },
+    select: { items: { select: { quantity: true, medicine: { select: { id: true, name: true, stock: true } } } } },
+  });
+  if (!order) throw ApiError.notFound("Order not found");
+
+  const existing = new Map(
+    (await prisma.cartItem.findMany({ where: { userId }, select: { medicineId: true, qty: true } })).map((c) => [c.medicineId, c.qty]),
+  );
+
+  const added: string[] = [];
+  const skipped: string[] = [];
+  const writes = [];
+  for (const { quantity, medicine } of order.items) {
+    if (medicine.stock <= 0) {
+      skipped.push(medicine.name);
+      continue;
+    }
+    const qty = Math.min((existing.get(medicine.id) ?? 0) + quantity, medicine.stock, MAX_QTY_PER_ITEM);
+    added.push(medicine.name);
+    writes.push(
+      prisma.cartItem.upsert({
+        where: { userId_medicineId: { userId, medicineId: medicine.id } },
+        create: { userId, medicineId: medicine.id, qty },
+        update: { qty },
+      }),
+    );
+  }
+  await prisma.$transaction(writes);
+
+  return { cart: await getCart(userId), added, skipped };
 }

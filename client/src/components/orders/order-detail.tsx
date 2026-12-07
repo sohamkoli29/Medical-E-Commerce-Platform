@@ -1,12 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { CircleCheck, LoaderCircle } from "lucide-react";
+import { CircleCheck, LoaderCircle, RotateCcw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatAddress } from "@/components/address/address-form";
 import { RxBadge } from "@/components/medicine/rx-badge";
 import { Button } from "@/components/ui/button";
+import { useReorder } from "@/hooks/use-account";
 import { api, ApiClientError } from "@/lib/api";
 import { formatPrice } from "@/lib/utils";
 import type { Order } from "@/types/order";
@@ -21,6 +22,7 @@ export function OrderDetail({ id, justPlaced }: { id: string; justPlaced: boolea
     queryKey: ["orders", id],
     queryFn: () => api<Order>(`/orders/${id}`),
   });
+  const reorder = useReorder();
 
   if (isPending) {
     return (
@@ -119,8 +121,12 @@ export function OrderDetail({ id, justPlaced }: { id: string; justPlaced: boolea
               This order includes prescription medicines. Keep your prescription ready for the delivery partner.
             </p>
           )}
+          <Button variant="secondary" disabled={reorder.isPending} onClick={() => reorder.mutate(order.id)}>
+            {reorder.isPending ? <LoaderCircle className="animate-spin" aria-hidden /> : <RotateCcw aria-hidden />}
+            Reorder these items
+          </Button>
           <Button asChild variant="outline">
-            <Link href="/medicines">Continue shopping</Link>
+            <Link href="/account/history">See all orders</Link>
           </Button>
         </aside>
       </div>

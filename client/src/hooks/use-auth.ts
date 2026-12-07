@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiClientError } from "@/lib/api";
 import type { LoginValues, SignupValues } from "@/lib/validators/auth";
+import { useUi } from "@/store/ui";
 import type { User } from "@/types/user";
 
 export const meQueryKey = ["auth", "me"] as const;
@@ -43,6 +44,8 @@ export function useLogout() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: () => api<null>("/auth/logout", { method: "POST" }),
+    onMutate: () => useUi.getState().setLoggingOut(true),
+    onSettled: () => setTimeout(() => useUi.getState().setLoggingOut(false), 1000),
     onSuccess: () => {
       qc.setQueryData(meQueryKey, null);
       // Anything user-specific (orders, addresses…) must not survive a logout.

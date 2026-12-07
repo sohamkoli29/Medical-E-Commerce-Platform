@@ -18,3 +18,12 @@ export async function detail(req: Request, res: Response) {
   const { id } = res.locals.validated.params as { id: string };
   sendSuccess(res, await orders.getOrder(authUser(req), id));
 }
+
+export async function reorder(req: Request, res: Response) {
+  const { id } = res.locals.validated.params as { id: string };
+  const result = await orders.reorder(authUser(req).id, id);
+  const message = result.skipped.length
+    ? `Added ${result.added.length} item(s). Out of stock: ${result.skipped.join(", ")}`
+    : "Items added to your cart";
+  sendSuccess(res, result, message);
+}

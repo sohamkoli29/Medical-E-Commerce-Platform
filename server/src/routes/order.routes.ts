@@ -20,5 +20,6 @@ const placeOrderLimiter = rateLimit({
 router.post("/", placeOrderLimiter, validate({ body: createOrderSchema }), asyncHandler(orders.create));
 router.get("/me", validate({ query: myOrdersQuerySchema }), asyncHandler(orders.mine));
 router.get("/:id", validate({ params: orderParamsSchema }), asyncHandler(orders.detail));
+router.post("/:id/reorder", validate({ params: orderParamsSchema }), asyncHandler(orders.reorder));
 
 export default router;

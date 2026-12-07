@@ -2,7 +2,7 @@
 
 Dawa is an online pharmacy. It sells everyday OTC medicines with clear, factual product information, flags prescription-only items, and keeps a medicine history for each customer.
 
-> Status: **Phase 4 of 7**. Scaffold, auth, storefront, cart, checkout and orders are done.
+> Status: **Phase 5 of 7**. Scaffold, auth, storefront, cart, checkout, orders and the account area (profile, addresses, medicine history) are done.
 
 ## Tech stack
 
