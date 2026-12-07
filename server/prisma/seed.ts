@@ -167,6 +167,7 @@ const medicines: SeedMedicine[] = [
     price: 45,
     mrp: 50,
     stock: 120,
+    isFeatured: true,
     tags: ["blocked nose", "cold"],
   },
   {
@@ -255,6 +256,7 @@ const medicines: SeedMedicine[] = [
     price: 96,
     mrp: 105,
     stock: 85,
+    isFeatured: true,
     tags: ["gut health", "probiotic"],
   },
 
@@ -286,6 +288,7 @@ const medicines: SeedMedicine[] = [
     price: 120,
     mrp: 135,
     stock: 140,
+    isFeatured: true,
     tags: ["daily wellness", "multivitamin"],
   },
   {

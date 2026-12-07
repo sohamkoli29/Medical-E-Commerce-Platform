@@ -20,16 +20,21 @@ const baseUrl = typeof window === "undefined" ? (process.env.API_URL ?? "http://
 type RequestOptions = Omit<RequestInit, "body"> & { body?: unknown };
 
 export async function api<T>(path: string, { body, headers, ...init }: RequestOptions = {}): Promise<T> {
-  const res = await fetch(`${baseUrl}/api${path}`, {
-    credentials: "include",
-    ...init,
-    headers: {
-      Accept: "application/json",
-      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
-      ...headers,
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${baseUrl}/api${path}`, {
+      credentials: "include",
+      ...init,
+      headers: {
+        Accept: "application/json",
+        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...headers,
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiClientError(0, "Can't reach the server right now. Check your connection and try again.");
+  }
 
   let payload: ApiResponse<T> | null = null;
   try {

@@ -2,7 +2,7 @@
 
 Dawa is an online pharmacy. It sells everyday OTC medicines with clear, factual product information, flags prescription-only items, and keeps a medicine history for each customer.
 
-> Status: **Phase 2 of 7**. Scaffold, schema, seed and authentication are done. Phase 7 completes this README (architecture diagram, screenshots, deployment).
+> Status: **Phase 3 of 7**. Scaffold, schema, seed, authentication and the storefront (home, listing, product pages) are done. Phase 7 completes this README (architecture diagram, screenshots, deployment).
 
 ## Tech stack
 
