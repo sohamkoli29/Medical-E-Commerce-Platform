@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# prisma generated client (re-created by `npm install` / `prisma generate`)
+server/src/generated/
+
+# env — commit only the .env.example files
+.env
+.env.*
+!.env.example
+
+# logs & OS / editor noise
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# deploy
+.vercel

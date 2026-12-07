@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Dawa design tokens — "the chemist's counter"
+ * chalk (page) · ink (text) · chemist green (brand/action) · foil (surfaces)
+ * rx red (prescription + errors only) · calamine (small warm highlights)
+ * Variable names follow shadcn/ui so generated components pick them up.
+ */
+:root {
+  --chalk: #f7f9f8;
+  --ink: #13233f;
+  --ink-soft: #4a5a74;
+  --chemist: #0b7a5c;
+  --chemist-deep: #075c45;
+  --chemist-tint: #e3f1ec;
+  --foil: #dce3e6;
+  --foil-deep: #b9c5ca;
+  --rx: #c23a2e;
+  --rx-tint: #fbe9e6;
+  --calamine: #f2d7cf;
+
+  --background: var(--chalk);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--chemist);
+  --primary-foreground: #ffffff;
+  --secondary: var(--chemist-tint);
+  --secondary-foreground: var(--chemist-deep);
+  --muted: #edf1f2;
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--calamine);
+  --accent-foreground: var(--ink);
+  --destructive: var(--rx);
+  --border: var(--foil);
+  --input: var(--foil-deep);
+  --ring: var(--chemist);
+
+  /* Radii by role, not one radius for everything */
+  --radius-pill: 999px; /* blister pockets, chips, quantity steppers */
+  --radius-label: 6px; /* dispensing-label product cards */
+  --radius-sheet: 14px; /* drawers, dialogs, the blister strip itself */
+  --radius: 8px; /* default for shadcn controls */
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+
+  --color-chalk: var(--chalk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-chemist: var(--chemist);
+  --color-chemist-deep: var(--chemist-deep);
+  --color-chemist-tint: var(--chemist-tint);
+  --color-foil: var(--foil);
+  --color-foil-deep: var(--foil-deep);
+  --color-rx: var(--rx);
+  --color-rx-tint: var(--rx-tint);
+  --color-calamine: var(--calamine);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-pill: var(--radius-pill);
+  --radius-label: var(--radius-label);
+  --radius-sheet: var(--radius-sheet);
+
+  /* Type scale (~1.25 ratio), body at 17px for legibility */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-display-sm: 1.75rem;
+  --text-display-sm--line-height: 1.15;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.05;
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-body antialiased;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 48;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--chemist);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Touch targets: at least 44 × 44 px */
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* Pressed-foil look used by the blister strip and pill pockets */
+  .foil {
+    background:
+      radial-gradient(120% 80% at 30% 20%, #ffffff 0%, transparent 55%),
+      linear-gradient(160deg, #eef2f3 0%, var(--foil) 60%, #cfd8dc 100%);
+  }
+}
