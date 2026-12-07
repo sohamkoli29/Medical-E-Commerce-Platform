@@ -1,19 +1,23 @@
 "use client";
 
 import { ShoppingBag } from "lucide-react";
-import Link from "next/link";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { selectCount, useCart } from "@/store/cart";
+import { useUi } from "@/store/ui";
 
+/** Header cart button: opens the cart drawer. */
 export function CartLink() {
   const hydrated = useHydrated();
   const count = useCart(selectCount);
+  const setOpen = useUi((s) => s.setCartOpen);
   const shown = hydrated ? count : 0;
   return (
-    <Link
-      href="/cart"
+    <button
+      type="button"
+      onClick={() => setOpen(true)}
       className="tap relative grid place-items-center rounded-pill text-ink hover:bg-muted"
-      aria-label={shown ? `Cart, ${shown} item${shown === 1 ? "" : "s"}` : "Cart, empty"}
+      aria-label={shown ? `Open cart, ${shown} item${shown === 1 ? "" : "s"}` : "Open cart, empty"}
+      aria-haspopup="dialog"
     >
       <ShoppingBag className="size-6" aria-hidden />
       {shown > 0 && (
@@ -21,6 +25,6 @@ export function CartLink() {
           {shown > 99 ? "99+" : shown}
         </span>
       )}
-    </Link>
+    </button>
   );
 }

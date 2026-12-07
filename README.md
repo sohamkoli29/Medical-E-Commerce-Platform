@@ -2,7 +2,7 @@
 
 Dawa is an online pharmacy. It sells everyday OTC medicines with clear, factual product information, flags prescription-only items, and keeps a medicine history for each customer.
 
-> Status: **Phase 3 of 7**. Scaffold, schema, seed, authentication and the storefront (home, listing, product pages) are done. Phase 7 completes this README (architecture diagram, screenshots, deployment).
+> Status: **Phase 4 of 7**. Scaffold, auth, storefront, cart, checkout and orders are done.
 
 ## Tech stack
 
@@ -83,6 +83,17 @@ You can change both in `server/.env` before seeding.
 | server | `npm run typecheck`      | Type-checks the server, seed and config       |
 | client | `npm run dev` / `build`  | Next.js dev server / production build         |
 | client | `npm run lint`           | Runs ESLint (Next.js core-web-vitals and TypeScript rules) |
+
+## How an order is placed
+
+`POST /api/orders` runs in a single Prisma `$transaction`:
+
+1. The delivery address must belong to the signed-in user. It is copied onto the order, so later edits or deletions don't change order history.
+2. For each item, stock is reduced with a conditional update (`UPDATE … SET stock = stock - n WHERE id = … AND stock >= n`). If two people race for the last unit, one update matches no rows, that order rolls back, and its buyer is told how many are left.
+3. Prices come from the database, never from the browser, and are stored per item as `priceAtPurchase`.
+4. A mock payment step approves the charge, the order moves from `PENDING` to `CONFIRMED`, and the ordered items leave the saved cart.
+
+The cart lives in the browser (Zustand + localStorage) so guests can shop. On login it is merged into the saved server cart, keeping the larger quantity for items in both. After that, changes are mirrored to the server.
 
 ## Medical content policy
 

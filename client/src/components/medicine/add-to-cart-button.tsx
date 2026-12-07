@@ -6,11 +6,13 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/store/cart";
+import { useUi } from "@/store/ui";
 import type { MedicineCard } from "@/types/medicine";
 
 /** Compact "Add" used on listing cards. */
 export function AddToCartButton({ medicine, className }: { medicine: MedicineCard; className?: string }) {
   const add = useCart((s) => s.add);
+  const openCart = useUi((s) => s.setCartOpen);
   const [justAdded, setJustAdded] = useState(false);
 
   if (medicine.stock <= 0) {
@@ -30,7 +32,9 @@ export function AddToCartButton({ medicine, className }: { medicine: MedicineCar
         add(medicine, 1);
         setJustAdded(true);
         setTimeout(() => setJustAdded(false), 1500);
-        toast.success(`Added ${medicine.name} to cart`);
+        toast.success(`Added ${medicine.name} to cart`, {
+          action: { label: "View cart", onClick: () => openCart(true) },
+        });
       }}
       aria-label={`Add ${medicine.name} to cart`}
     >

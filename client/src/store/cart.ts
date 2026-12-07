@@ -25,13 +25,16 @@ interface CartState {
   setQty: (medicineId: string, qty: number) => void;
   remove: (medicineId: string) => void;
   clear: () => void;
+  /** Replace everything, e.g. with the saved cart from the server after login. */
+  replace: (lines: CartLine[]) => void;
 }
 
 const clampQty = (qty: number, stock: number) => Math.max(1, Math.min(qty, stock, MAX_QTY_PER_ITEM));
 
 /**
- * Guest-friendly cart kept in localStorage. Phase 4 syncs it to the server on login
- * and re-checks prices and stock at checkout (the client copy is never trusted for money).
+ * Guest-friendly cart kept in localStorage. CartSync merges it into the saved server cart on
+ * login and mirrors later changes. Prices here are for display only: the server re-reads prices
+ * and checks stock when the order is placed.
  */
 export const useCart = create<CartState>()(
   persist(
@@ -67,6 +70,7 @@ export const useCart = create<CartState>()(
         })),
       remove: (id) => set((state) => ({ lines: state.lines.filter((l) => l.medicineId !== id) })),
       clear: () => set({ lines: [] }),
+      replace: (lines) => set({ lines }),
     }),
     { name: "dawa-cart", storage: createJSONStorage(() => localStorage), version: 1 },
   ),

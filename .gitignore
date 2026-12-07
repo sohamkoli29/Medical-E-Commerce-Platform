@@ -29,3 +29,6 @@ Thumbs.db
 
 # deploy
 .vercel
+
+# local scratch folder used when copying files in
+_to_delete/

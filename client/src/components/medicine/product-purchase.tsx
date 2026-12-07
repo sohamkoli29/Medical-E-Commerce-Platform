@@ -2,16 +2,16 @@
 
 import { ShoppingBag } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { MAX_QTY_PER_ITEM, useCart } from "@/store/cart";
+import { useUi } from "@/store/ui";
 import type { MedicineCard } from "@/types/medicine";
 import { QuantityStepper } from "./quantity-stepper";
 
 export function ProductPurchase({ medicine }: { medicine: MedicineCard }) {
-  const router = useRouter();
+  const openCart = useUi((s) => s.setCartOpen);
   const add = useCart((s) => s.add);
   const inCart = useCart((s) => s.lines.find((l) => l.medicineId === medicine.id)?.qty ?? 0);
   const [qty, setQty] = useState(1);
@@ -31,7 +31,7 @@ export function ProductPurchase({ medicine }: { medicine: MedicineCard }) {
           onClick={() => {
             add(medicine, qty);
             toast.success(`Added ${qty} × ${medicine.name}`, {
-              action: { label: "View cart", onClick: () => router.push("/cart") },
+              action: { label: "View cart", onClick: () => openCart(true) },
             });
           }}
         >
