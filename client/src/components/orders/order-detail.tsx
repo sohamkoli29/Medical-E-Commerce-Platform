@@ -2,8 +2,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { CircleCheck, LoaderCircle, RotateCcw } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { ProductImage } from "@/components/medicine/product-image";
 import { formatAddress } from "@/components/address/address-form";
 import { RxBadge } from "@/components/medicine/rx-badge";
 import { Button } from "@/components/ui/button";
@@ -85,8 +85,8 @@ export function OrderDetail({ id, justPlaced }: { id: string; justPlaced: boolea
           <ul className="divide-y divide-foil">
             {order.items.map((i) => (
               <li key={i.id} className="flex gap-3 px-4 py-3 sm:px-5">
-                <div className="foil relative size-16 shrink-0 rounded-md">
-                  <Image src={i.medicine.imageUrl} alt="" fill sizes="64px" className="object-contain p-1.5" />
+                <div className="relative size-16 shrink-0 rounded-md border border-foil bg-card p-1">
+                  <ProductImage name={i.medicine.name} strength={i.medicine.strength} imageUrl={i.medicine.imageUrl} />
                 </div>
                 <div className="flex min-w-0 flex-1 justify-between gap-3">
                   <div className="min-w-0">

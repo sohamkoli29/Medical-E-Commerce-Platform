@@ -111,7 +111,7 @@ export function AdminMedicines() {
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             placeholder="Search by name or brand"
-            className="h-12 w-full rounded-lg border border-input bg-card pr-3 pl-11 text-body focus-visible:border-chemist focus-visible:outline-none"
+            className="h-11 w-full rounded-md border border-input bg-card pr-3 pl-11 text-body focus-visible:border-chemist focus-visible:outline-none"
           />
         </div>
         <div className="flex shrink-0 gap-1 rounded-lg bg-muted p-1" role="group" aria-label="Filter by stock">

@@ -1,8 +1,8 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { ProductImage } from "@/components/medicine/product-image";
 import { QuantityStepper } from "@/components/medicine/quantity-stepper";
 import { RxBadge } from "@/components/medicine/rx-badge";
 import { formatPrice } from "@/lib/utils";
@@ -14,8 +14,8 @@ export function CartLines({ lines, onNavigate, dense = false }: { lines: CartLin
     <ul className="divide-y divide-foil">
       {lines.map((l) => (
         <li key={l.medicineId} className={dense ? "flex gap-3 py-3" : "flex gap-3 p-3 sm:gap-4 sm:p-4"}>
-          <div className="foil relative size-18 shrink-0 rounded-md sm:size-20">
-            <Image src={l.imageUrl} alt="" fill sizes="80px" className="object-contain p-2" />
+          <div className="relative size-18 shrink-0 rounded-md border border-foil bg-card p-1 sm:size-20">
+            <ProductImage name={l.name} strength={l.strength} imageUrl={l.imageUrl} rx={l.requiresPrescription} />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex items-start justify-between gap-2">

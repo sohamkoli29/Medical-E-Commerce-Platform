@@ -64,12 +64,12 @@ export function SignupForm({ next }: { next: string }) {
       : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         <h1 className="text-display font-bold">Create your account</h1>
         <p className="text-ink-soft">
           Already have one?{" "}
-          <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-bold text-chemist underline-offset-4 hover:underline">
+          <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-semibold text-chemist underline-offset-4 hover:underline">
             Log in
           </Link>
         </p>
@@ -94,7 +94,7 @@ export function SignupForm({ next }: { next: string }) {
         >
           {(a11y) => <PasswordInput {...a11y} autoComplete="new-password" {...form.register("password")} />}
         </FormField>
-        <Button type="submit" size="lg" className="mt-2 w-full" disabled={signup.isPending}>
+        <Button type="submit" size="lg" className="mt-1 w-full" disabled={signup.isPending}>
           {signup.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
           {signup.isPending ? "Creating account…" : "Create account"}
         </Button>

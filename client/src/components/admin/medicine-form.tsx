@@ -2,13 +2,13 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ExternalLink, LoaderCircle } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch, type Path } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { dosageFormLabel } from "@/components/medicine/dosage-form";
+import { ProductImage } from "@/components/medicine/product-image";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
@@ -52,9 +52,9 @@ const schema = z
 type Values = z.infer<typeof schema>;
 
 const selectClass =
-  "h-12 w-full rounded-lg border border-input bg-card px-3 text-body focus-visible:border-chemist focus-visible:outline-none aria-invalid:border-rx";
+  "h-11 w-full rounded-md border border-input bg-card px-3 text-body focus-visible:border-chemist focus-visible:outline-none aria-invalid:border-rx";
 const textareaClass =
-  "min-h-28 w-full rounded-lg border border-input bg-card px-3.5 py-3 text-body focus-visible:border-chemist focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-chemist/20 aria-invalid:border-rx";
+  "min-h-28 w-full rounded-md border border-input bg-card px-3.5 py-3 text-body focus-visible:border-chemist focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-chemist/20 aria-invalid:border-rx";
 
 export function MedicineForm({ medicine }: { medicine?: AdminMedicine }) {
   const router = useRouter();
@@ -81,7 +81,10 @@ export function MedicineForm({ medicine }: { medicine?: AdminMedicine }) {
     },
   });
   const { errors, isDirty } = form.formState;
-  const [imageUrl, dosageForm] = useWatch({ control: form.control, name: ["imageUrl", "dosageForm"] });
+  const [imageUrl, dosageForm, previewName, previewStrength, previewBrand] = useWatch({
+    control: form.control,
+    name: ["imageUrl", "dosageForm", "name", "strength", "brand"],
+  });
   const presetImage = `/medicines/${dosageForm.toLowerCase()}.svg`;
 
   const onSubmit = form.handleSubmit((v) => {
@@ -199,11 +202,18 @@ export function MedicineForm({ medicine }: { medicine?: AdminMedicine }) {
 
         <fieldset className="flex flex-col gap-4 rounded-label border border-foil bg-card p-4 sm:p-5 lg:sticky lg:top-24">
           <legend className="px-1 text-lg font-bold">Image</legend>
-          <div className="foil relative aspect-square overflow-hidden rounded-md">
-            {(imageUrl.startsWith("/medicines/") || imageUrl.startsWith("https://")) && (
-              <Image src={imageUrl} alt="" fill sizes="288px" className="object-contain p-6" unoptimized={imageUrl.startsWith("https://")} />
-            )}
+          <div className="relative aspect-[6/5] overflow-hidden rounded-md border border-foil bg-card p-2">
+            <ProductImage
+              name={previewName || "New medicine"}
+              strength={previewStrength || "Strength"}
+              imageUrl={imageUrl}
+              brand={previewBrand || undefined}
+              dosageForm={imageUrl.startsWith("/medicines/") ? dosageForm : undefined}
+            />
           </div>
+          <p className="text-xs text-ink-soft">
+            Leave the placeholder path to use a generated pack shot with this medicine&apos;s name and strength, or paste an https:// photo link.
+          </p>
           <FormField label="Image path or link" error={errors.imageUrl?.message}>
             {(a) => <Input {...a} {...form.register("imageUrl")} />}
           </FormField>

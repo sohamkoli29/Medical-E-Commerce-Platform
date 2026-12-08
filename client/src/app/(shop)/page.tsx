@@ -1,74 +1,74 @@
-import { ClipboardCheck, FileText, PackageCheck, Wallet } from "lucide-react";
-import { BlisterStrip } from "@/components/blister-strip";
-import { HeaderSearch } from "@/components/layout/header-search";
-import { MedicineGrid } from "@/components/medicine/medicine-grid";
-import { SectionHeading } from "@/components/section-heading";
-import { getBestsellers, getCategories, getFeatured } from "@/lib/catalog";
+import { CategoryTiles } from "@/components/home/category-tiles";
+import { HeroCarousel, type Slide } from "@/components/home/hero-carousel";
+import { QuickActions } from "@/components/home/quick-actions";
+import { ProductRail } from "@/components/medicine/product-rail";
+import { getBestsellers, getCategories, getFeatured, getMedicines } from "@/lib/catalog";
+import type { MedicineCard } from "@/types/medicine";
 
-// ISR: rebuild in the background at most every 5 minutes.
+// ISR: rebuilt in the background at most every 5 minutes (or at once after an admin edit).
 export const revalidate = 300;
 
-const assurances = [
-  { icon: FileText, title: "Full composition listed", text: "Every product shows its ingredients, strength and form." },
-  { icon: ClipboardCheck, title: "Prescription items flagged", text: "Rx medicines are marked before you add them." },
-  { icon: PackageCheck, title: "Stock checked at checkout", text: "You only pay for what we can actually send." },
-  { icon: Wallet, title: "Pay on delivery", text: "No card needed to place an order." },
-];
+const byCategory = (slug: string) => getMedicines({ category: slug }).then((r) => r.items).catch((): MedicineCard[] => []);
 
 export default async function HomePage() {
   // Each block degrades on its own: if one request fails, the rest of the page still renders.
-  const [categories, bestsellers, featuredAll] = await Promise.all([
+  const [categories, bestsellers, featured, vitamins, pain, cold] = await Promise.all([
     getCategories().catch(() => []),
-    getBestsellers(4).catch(() => []),
+    getBestsellers(12).catch(() => []),
     getFeatured(12).catch(() => []),
+    byCategory("vitamins-and-supplements"),
+    byCategory("pain-relief"),
+    byCategory("cold-and-flu"),
   ]);
-  // Don't repeat bestsellers in the featured row.
-  const shown = new Set(bestsellers.map((m) => m.id));
-  const featured = featuredAll.filter((m) => !shown.has(m.id)).slice(0, 4);
+
+  const covers: Record<string, MedicineCard | undefined> = {};
+  await Promise.all(
+    categories.map(async (c) => {
+      const items = await byCategory(c.slug);
+      covers[c.slug] = items.find((m) => !m.requiresPrescription) ?? items[0];
+    }),
+  );
+
+  const slides: Slide[] = [
+    {
+      title: "Everyday medicines, delivered",
+      text: "Free delivery on every order. Pay cash when it arrives.",
+      cta: "Shop medicines",
+      href: "/medicines",
+      tone: "bg-gradient-to-r from-[#dcecfb] to-[#c4dff8]",
+      products: featured.slice(0, 3),
+    },
+    {
+      title: "Stock up on daily vitamins",
+      text: "Vitamin C, D3, zinc and multivitamins with full composition listed.",
+      cta: "Shop vitamins",
+      href: "/medicines?category=vitamins-and-supplements",
+      tone: "bg-gradient-to-r from-[#fff1d4] to-[#ffe0a8]",
+      products: vitamins.slice(0, 3),
+    },
+    {
+      title: "Cold and allergy season?",
+      text: "Antihistamines, nasal drops and cough relief in one place.",
+      cta: "Shop cold & flu",
+      href: "/medicines?category=cold-and-flu",
+      tone: "bg-gradient-to-r from-[#e2f4ec] to-[#c6ead9]",
+      products: cold.slice(0, 3),
+    },
+  ].filter((s) => s.products.length > 0);
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-4 pt-8 sm:px-6 lg:gap-20 lg:px-8 lg:pt-14">
-      <section className="flex flex-col gap-8" aria-labelledby="hero-title">
-        <div className="flex max-w-2xl flex-col gap-4">
-          <h1 id="hero-title" className="text-display font-bold sm:text-display-lg">
-            Your neighbourhood chemist, online
-          </h1>
-          <p className="max-w-xl text-ink-soft">
-            Everyday medicines, vitamins and first-aid essentials, with the composition and strength printed on every
-            product.
-          </p>
-          <HeaderSearch className="max-w-xl md:hidden" />
-        </div>
-        {categories.length > 0 && <BlisterStrip categories={categories} />}
-      </section>
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 pt-4 sm:gap-5 sm:px-6 lg:px-8 lg:pt-6">
+      <h1 className="sr-only">Dawa pharmacy: order medicines online</h1>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        {slides.length > 0 && <HeroCarousel slides={slides} />}
+        <QuickActions />
+      </div>
 
-      {bestsellers.length > 0 && (
-        <section aria-label="Bestsellers">
-          <SectionHeading title="Bestsellers" href="/medicines" linkLabel="Shop all" />
-          <MedicineGrid medicines={bestsellers} />
-        </section>
-      )}
-
-      <section aria-label="How we sell medicines" className="border-y border-foil py-8">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {assurances.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-3">
-              <Icon className="mt-0.5 size-6 shrink-0 text-chemist" aria-hidden />
-              <div>
-                <p className="font-bold">{title}</p>
-                <p className="text-sm text-ink-soft">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {featured.length > 0 && (
-        <section aria-label="Featured">
-          <SectionHeading title="Worth keeping at home" href="/medicines" linkLabel="Shop all" />
-          <MedicineGrid medicines={featured} />
-        </section>
-      )}
+      {categories.length > 0 && <CategoryTiles categories={categories} covers={covers} />}
+      <ProductRail title="Bestsellers" href="/medicines" medicines={bestsellers} />
+      <ProductRail title="Essentials to keep at home" href="/medicines" medicines={featured} />
+      <ProductRail title="Vitamins & supplements" href="/medicines?category=vitamins-and-supplements" medicines={vitamins} />
+      <ProductRail title="Pain relief" href="/medicines?category=pain-relief" medicines={pain} />
 
       {categories.length === 0 && bestsellers.length === 0 && (
         <p className="rounded-label border border-foil bg-card p-6 text-ink-soft" role="status">

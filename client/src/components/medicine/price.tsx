@@ -1,21 +1,26 @@
 import { cn, formatPrice } from "@/lib/utils";
 
+export function discountPct(price: number, mrp: number) {
+  return mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+}
+
+/** Marketplace price block: MRP struck through with the discount, then the selling price. */
 export function Price({ price, mrp, size = "md", className }: { price: number; mrp: number; size?: "md" | "lg"; className?: string }) {
-  const off = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+  const off = discountPct(price, mrp);
   return (
-    <div className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-0.5", className)}>
-      <span className={cn("font-display font-bold text-ink", size === "lg" ? "text-display-sm" : "text-lg")}>
-        {formatPrice(price)}
-      </span>
+    <div className={cn("flex flex-col", className)}>
       {off > 0 && (
-        <>
-          <span className="text-sm text-ink-soft line-through">
-            <span className="sr-only">MRP </span>
-            {formatPrice(mrp)}
+        <p className={cn("flex flex-wrap items-baseline gap-x-1.5", size === "lg" ? "text-sm" : "text-xs")}>
+          <span className="text-ink-soft">
+            MRP <span className="line-through">{formatPrice(mrp)}</span>
           </span>
-          <span className="text-sm font-bold text-chemist">{off}% off</span>
-        </>
+          <span className="font-semibold text-save">{off}% off</span>
+        </p>
       )}
+      <p className={cn("font-bold text-ink tabular-nums", size === "lg" ? "text-2xl" : "text-base")}>
+        {off === 0 && <span className="mr-1 text-xs font-normal text-ink-soft">MRP</span>}
+        {formatPrice(price)}
+      </p>
     </div>
   );
 }

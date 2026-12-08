@@ -26,7 +26,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }, [isPending, me, pathname, router]);
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-display text-xl font-bold">
           Admin <span className="font-sans text-base font-normal text-ink-soft">signed in as {me?.name ?? "…"}</span>

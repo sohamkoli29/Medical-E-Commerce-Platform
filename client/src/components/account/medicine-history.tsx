@@ -1,8 +1,8 @@
 "use client";
 
 import { ClipboardList, LoaderCircle, RotateCcw } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { ProductImage } from "@/components/medicine/product-image";
 import { AddToCartButton } from "@/components/medicine/add-to-cart-button";
 import { RxBadge } from "@/components/medicine/rx-badge";
 import { shortOrderId } from "@/components/orders/order-detail";
@@ -43,8 +43,8 @@ function FrequentlyBought() {
           <ul className="divide-y divide-foil rounded-label border border-foil bg-card">
             {data.frequentlyBought.map(({ medicine: m, timesOrdered, totalUnits, lastOrderedAt }) => (
               <li key={m.id} className="flex flex-wrap items-center gap-3 p-3 sm:flex-nowrap sm:p-4">
-                <div className="foil relative size-14 shrink-0 rounded-md">
-                  <Image src={m.imageUrl} alt="" fill sizes="56px" className="object-contain p-1.5" />
+                <div className="relative size-14 shrink-0 rounded-md border border-foil bg-card p-1">
+                  <ProductImage name={m.name} strength={m.strength} imageUrl={m.imageUrl} brand={m.brand} dosageForm={m.dosageForm} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link href={`/medicines/${m.slug}`} className="-my-3 flex min-h-11 items-center font-bold hover:text-chemist">

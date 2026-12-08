@@ -1,45 +1,46 @@
 import { ClipboardList, MapPin, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/layout/logo";
+import { PackShot } from "@/components/medicine/pack-shot";
 
 const benefits = [
-  { icon: ClipboardList, text: "See every medicine you've ordered, with dates" },
+  { icon: ClipboardList, text: "See every medicine you've ordered" },
   { icon: RotateCcw, text: "Reorder a past order in one tap" },
-  { icon: MapPin, text: "Save delivery addresses for a faster checkout" },
+  { icon: MapPin, text: "Save addresses for a faster checkout" },
 ];
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh">
-      <header className="mx-auto flex h-16 w-full max-w-6xl items-center px-4 sm:px-6 lg:px-8">
-        <Logo />
+    <div className="flex min-h-dvh flex-col">
+      <header className="border-b border-foil bg-card">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+          <Logo />
+        </div>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pt-6 pb-16 sm:px-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20 lg:px-8 lg:pt-12">
-        <main className="w-full max-w-md">{children}</main>
-
-        {/* A dispensing label: the paper slip a chemist sticks on the box. */}
-        <aside className="hidden self-start lg:block" aria-label="Why create an account">
-          <div className="relative max-w-md rounded-label border border-foil bg-card px-8 py-7 shadow-[0_1px_0_var(--foil),0_12px_32px_-18px_rgb(19_35_63/0.35)]">
-            <span
-              aria-hidden
-              className="absolute inset-y-4 -left-[5px] w-2.5 bg-[radial-gradient(circle,var(--chalk)_3px,transparent_3.5px)] bg-[length:10px_14px]"
-            />
-            <p className="font-display text-sm font-semibold text-chemist">Your Dawa account</p>
-            <h2 className="mt-1 text-display-sm font-bold">Everything you&apos;ve ordered, in one place</h2>
-            <ul className="mt-6 divide-y divide-dashed divide-foil-deep border-y border-dashed border-foil-deep">
-              {benefits.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-3 py-3.5">
-                  <Icon className="size-5 shrink-0 text-chemist" aria-hidden />
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-sm text-ink-soft">
-              Prescription medicines are dispensed only against a valid prescription from a registered doctor.
-            </p>
-          </div>
-        </aside>
+      <div className="mx-auto flex w-full max-w-4xl flex-1 items-start px-4 py-6 sm:px-6 sm:py-10">
+        <div className="grid w-full overflow-hidden rounded-sheet bg-card shadow-[0_2px_12px_-4px_rgb(24_33_47/0.15)] md:grid-cols-[5fr_6fr]">
+          <aside className="relative hidden flex-col justify-between gap-6 overflow-hidden bg-chemist p-8 text-white md:flex" aria-label="Why create an account">
+            <div>
+              <p className="text-2xl leading-tight font-extrabold">Your medicines, sorted.</p>
+              <ul className="mt-6 flex flex-col gap-4">
+                {benefits.map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex items-center gap-3 text-sm">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-pill bg-white/15" aria-hidden>
+                      <Icon className="size-4" />
+                    </span>
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative -mx-4 -mb-4 h-44" aria-hidden>
+              <div className="absolute bottom-0 left-0 w-[62%]"><PackShot name="Vitamin C" strength="500 mg" brand="Konkan Remedies" form="TABLET" /></div>
+              <div className="absolute right-0 bottom-2 w-[48%]"><PackShot name="Antacid Mint" strength="170 ml" brand="Deccan Health" form="SYRUP" /></div>
+            </div>
+          </aside>
+          <main className="p-6 sm:p-8">{children}</main>
+        </div>
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ function pageWindow(current: number, total: number): (number | "gap")[] {
 
 export function Pagination({ query, page, totalPages }: { query: MedicineQuery; page: number; totalPages: number }) {
   if (totalPages <= 1) return null;
-  const linkClass = "tap flex items-center justify-center gap-1 rounded-lg border border-input bg-card px-3 font-bold hover:bg-muted";
+  const linkClass = "tap flex items-center justify-center gap-1 rounded-md border border-foil-deep bg-card px-3 text-sm font-semibold hover:bg-muted";
 
   return (
     <nav aria-label="Pages" className="flex items-center justify-between gap-2 sm:justify-center">
@@ -48,8 +48,8 @@ export function Pagination({ query, page, totalPages }: { query: MedicineQuery; 
                 aria-current={p === page ? "page" : undefined}
                 aria-label={`Page ${p}`}
                 className={cn(
-                  "tap grid place-items-center rounded-lg font-bold",
-                  p === page ? "bg-ink text-white" : "hover:bg-muted",
+                  "tap grid place-items-center rounded-md text-sm font-semibold",
+                  p === page ? "bg-chemist text-white" : "bg-card hover:bg-muted",
                 )}
               >
                 {p}

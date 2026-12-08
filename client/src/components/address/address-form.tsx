@@ -65,7 +65,7 @@ export function AddressForm({ address, defaultName = "", onSaved, onCancel }: Pr
             <select
               {...a}
               autoComplete="address-level1"
-              className="h-12 w-full rounded-lg border border-input bg-card px-3 text-body focus-visible:border-chemist focus-visible:outline-none"
+              className="h-11 w-full rounded-md border border-input bg-card px-3 text-body focus-visible:border-chemist focus-visible:outline-none"
               {...form.register("state")}
             >
               {INDIAN_STATES.map((s) => (

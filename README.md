@@ -71,6 +71,11 @@ Built as an internship evaluation project: a TypeScript monorepo with a Next.js 
 - Floating "Ask Dawa" button and chat panel labelled *Beta — coming soon*, wired to a stub `POST /api/ai/chat`
 - The stub already sends red-flag symptoms (e.g. chest pain) to emergency advice instead of products
 
+**Design**
+- Marketplace layout in the style of Indian e-pharmacies (Tata 1mg, PharmEasy): delivery pincode, a wide search bar, a category strip, an offer carousel, product rails, a filter sidebar and a 3-column product page with a sticky buy box
+- Generated pack shots (`PackShot`): every product gets SVG packaging that matches its dosage form (carton and blister strip, amber bottle, tube, dropper) with its own name, strength and brand printed on it. No stock photos and no real brand imagery. An admin can still paste an `https://` photo link
+- Inter throughout, brand blue `#0a6cbf`, green for savings, red only for prescription items and errors
+
 **Quality floor**
 - Mobile first and checked at 360, 768, 1024 and 1440 px: no horizontal scroll, tap targets of at least 44 px, bottom tab bar on phones
 - Visible keyboard focus, `prefers-reduced-motion` respected, form errors linked to their fields for screen readers

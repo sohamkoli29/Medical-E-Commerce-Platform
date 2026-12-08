@@ -9,7 +9,7 @@ export function GoogleButton({ next, className }: { next: string; className?: st
     <a
       href={`/api/auth/google?next=${encodeURIComponent(next)}`}
       className={cn(
-        "flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-input bg-card px-5 font-bold text-ink transition-colors hover:bg-muted",
+        "flex h-12 w-full items-center justify-center gap-3 rounded-md border border-foil-deep bg-card px-5 font-semibold text-ink transition-colors hover:bg-muted",
         className,
       )}
     >

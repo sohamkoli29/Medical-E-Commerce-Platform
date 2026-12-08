@@ -11,15 +11,11 @@ export async function ListingResults({ query }: { query: MedicineQuery }) {
 
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-label border border-dashed border-foil-deep bg-card p-6 sm:p-8" role="status">
-        <SearchX className="size-8 text-ink-soft" aria-hidden />
-        <div className="flex flex-col gap-1">
-          <p className="font-display text-xl font-bold">
-            {query.q ? `Nothing matches "${query.q}"` : "No medicines in this category yet"}
-          </p>
-          <p className="text-ink-soft">Try a generic name such as paracetamol, or browse all medicines.</p>
-        </div>
-        <Button asChild variant="outline">
+      <div className="flex flex-col items-center gap-3 rounded-label bg-card px-6 py-12 text-center" role="status">
+        <SearchX className="size-10 text-ink-soft" aria-hidden />
+        <p className="text-lg font-bold">{query.q ? `No results for "${query.q}"` : "No medicines in this category yet"}</p>
+        <p className="max-w-sm text-sm text-ink-soft">Check the spelling, or search by the generic name, such as paracetamol or cetirizine.</p>
+        <Button asChild variant="secondary">
           <Link href="/medicines">Browse all medicines</Link>
         </Button>
       </div>
@@ -30,11 +26,12 @@ export async function ListingResults({ query }: { query: MedicineQuery }) {
   const to = from + items.length - 1;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <p className="text-sm text-ink-soft" role="status">
-        Showing {from}–{to} of {meta.total} {meta.total === 1 ? "medicine" : "medicines"}
+        Showing {from}–{to} of {meta.total} {meta.total === 1 ? "product" : "products"}
+        {query.q && <> for &ldquo;<span className="font-semibold text-ink">{query.q}</span>&rdquo;</>}
       </p>
-      <MedicineGrid medicines={items} priorityCount={4} />
+      <MedicineGrid medicines={items} />
       <Pagination query={query} page={meta.page} totalPages={meta.totalPages} />
     </div>
   );

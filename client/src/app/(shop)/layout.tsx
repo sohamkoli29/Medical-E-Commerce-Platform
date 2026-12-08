@@ -9,7 +9,7 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
     <>
       <SiteHeader />
       {/* Bottom padding keeps content clear of the mobile tab bar. */}
-      <div className="pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         {children}
         <SiteFooter />
       </div>

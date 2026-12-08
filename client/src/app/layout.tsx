@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/providers";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Display: warm grotesque with optical sizes, used large for names and strengths.
-const bricolage = Bricolage_Grotesque({
+// One family for everything, as on most Indian e-pharmacy sites: Inter is highly legible
+// at small sizes (dosage and composition text) and has tabular numbers for prices.
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-// Body: designed by the Braille Institute for low-vision legibility — dosage text must be easy to read.
-const atkinson = Atkinson_Hyperlegible_Next({
-  subsets: ["latin"],
-  variable: "--font-atkinson",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -26,14 +20,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b7a5c",
+  themeColor: "#0a6cbf",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={`${bricolage.variable} ${atkinson.variable}`}>
+    <html lang="en-IN" className={inter.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>

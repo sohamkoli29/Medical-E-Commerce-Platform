@@ -72,7 +72,7 @@ export function HealthAssistant() {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 flex h-14 items-center gap-2 rounded-pill bg-ink pr-5 pl-4 font-bold text-white shadow-[0_8px_24px_-8px_rgb(19_35_63/0.6)] transition-transform hover:-translate-y-0.5 data-[state=open]:hidden md:bottom-6"
+          className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 flex h-14 items-center gap-2 rounded-pill bg-chemist pr-5 pl-4 font-semibold text-white shadow-[0_8px_24px_-8px_rgb(10_108_191/0.6)] transition-transform hover:-translate-y-0.5 data-[state=open]:hidden md:bottom-6"
           aria-label="Open AI Health Assistant (Beta, coming soon)"
         >
           <MessageCircleHeart className="size-6" aria-hidden />

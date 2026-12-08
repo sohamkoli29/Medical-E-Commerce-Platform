@@ -2,49 +2,38 @@
 
 import { CircleUserRound } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { useMe } from "@/hooks/use-auth";
 
 function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join("");
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
 }
 
-/** Header session area. Phase 3 adds search, cart and the mobile bottom bar around it. */
 export function UserMenu() {
   const { data: user, isPending } = useMe();
 
-  if (isPending) return <span className="size-11 animate-pulse rounded-pill bg-foil" aria-hidden />;
+  if (isPending) return <span className="h-9 w-24 animate-pulse rounded-md bg-muted" aria-hidden />;
 
   if (!user) {
     return (
-      <Button asChild variant="outline" size="sm">
-        <Link href="/login">
-          <CircleUserRound aria-hidden /> Log in
-        </Link>
-      </Button>
+      <Link href="/login" className="tap flex items-center gap-2 rounded-md px-2 font-semibold text-ink hover:bg-muted">
+        <CircleUserRound className="size-6" aria-hidden />
+        <span className="hidden sm:inline">Login</span>
+        <span className="hidden text-ink-soft lg:inline">/ Sign up</span>
+      </Link>
     );
   }
 
   return (
-    <Link
-      href="/account"
-      className="tap flex items-center gap-2 rounded-pill py-1 pr-3 pl-1 hover:bg-muted"
-      aria-label={`Your account, ${user.name}`}
-    >
+    <Link href="/account" className="tap flex items-center gap-2 rounded-md px-2 hover:bg-muted" aria-label={`Your account, ${user.name}`}>
       {user.avatar ? (
-        // eslint-disable-next-line @next/next/no-img-element -- tiny avatar; next/image adds nothing here
-        <img src={user.avatar} alt="" className="size-9 rounded-pill object-cover" referrerPolicy="no-referrer" />
+        // eslint-disable-next-line @next/next/no-img-element -- tiny avatar from any host
+        <img src={user.avatar} alt="" className="size-8 rounded-pill object-cover" referrerPolicy="no-referrer" />
       ) : (
-        <span className="grid size-9 place-items-center rounded-pill bg-calamine font-display text-sm font-bold text-ink">
+        <span className="grid size-8 place-items-center rounded-pill bg-chemist-tint text-xs font-bold text-chemist-deep">
           {initials(user.name)}
         </span>
       )}
-      <span className="hidden max-w-32 truncate font-bold sm:inline">{user.name.split(" ")[0]}</span>
+      <span className="hidden max-w-28 truncate text-sm font-semibold sm:inline">Hi, {user.name.split(" ")[0]}</span>
     </Link>
   );
 }

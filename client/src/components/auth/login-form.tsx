@@ -54,12 +54,12 @@ export function LoginForm({ next, oauthError }: { next: string; oauthError?: str
   const bannerError = serverError ?? (oauthError ? OAUTH_ERRORS[oauthError] : undefined);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         <h1 className="text-display font-bold">Log in</h1>
         <p className="text-ink-soft">
           New to Dawa?{" "}
-          <Link href={`/signup?next=${encodeURIComponent(next)}`} className="font-bold text-chemist underline-offset-4 hover:underline">
+          <Link href={`/signup?next=${encodeURIComponent(next)}`} className="font-semibold text-chemist underline-offset-4 hover:underline">
             Create an account
           </Link>
         </p>
@@ -77,7 +77,7 @@ export function LoginForm({ next, oauthError }: { next: string; oauthError?: str
         <FormField label="Password" error={errors.password?.message}>
           {(a11y) => <PasswordInput {...a11y} autoComplete="current-password" {...form.register("password")} />}
         </FormField>
-        <Button type="submit" size="lg" className="mt-2 w-full" disabled={login.isPending}>
+        <Button type="submit" size="lg" className="mt-1 w-full" disabled={login.isPending}>
           {login.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
           {login.isPending ? "Logging in…" : "Log in"}
         </Button>
