@@ -32,7 +32,7 @@ Built as an internship evaluation project: a TypeScript monorepo with a Next.js 
 
 ## Screenshots
 
-> Placeholders: capture these from the running app and save them in `docs/screenshots/`.
+
 
 | Home | Product page | Checkout |
 | ---- | ------------ | -------- |
